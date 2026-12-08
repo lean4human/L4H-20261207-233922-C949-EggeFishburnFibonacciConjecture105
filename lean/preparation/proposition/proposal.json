@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Write a permutation of $\\{1,\\ldots,n\\}$ in one-line notation as $\\pi=\\pi_1\\cdots\\pi_n$.",
+      "id": "permutation-domain",
+      "lean_fragment": "p.Perm (List.range' 1 n)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "It is Fishburn if there are no indices $j,k$ with $1\\le j<j+1<k\\le n$, $\\pi_j=\\pi_k+1$ and $\\pi_{j+1}>\\pi_j$.",
+      "id": "fishburn-avoidance",
+      "lean_fragment": "∀ i j, i + 1 < j → j < p.length →\n    ¬ (p.getD i 0 = p.getD j 0 + 1 ∧ p.getD i 0 < p.getD (i + 1) 0)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A classical pattern occurs when some subsequence has the same relative order as that pattern.",
+      "id": "classical-containment",
+      "lean_fragment": "let k := pattern.foldr max 0\n  ∃ value : ℕ → ℕ,\n    (∀ r, 1 ≤ r → r < k → value r < value (r + 1)) ∧\n    (∀ r, 1 ≤ r → r ≤ k → value r ∈ p) ∧\n    (pattern.map value).Sublist p",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "the set of Fishburn permutations of length $n$ avoiding each of the listed classical patterns.",
+      "id": "class-avoidance",
+      "lean_fragment": "{p | p.Perm (List.range' 1 n) ∧ EggeFishburn105.IsFishburn p ∧\n    ∀ σ ∈ patterns, ¬ EggeFishburn105.Occurs σ p}",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Prove or disprove that for every integer $n\\ge1$,",
+      "id": "positive-length",
+      "lean_fragment": "∀ n : ℕ, 1 ≤ n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $F_0=F_1=1$ and $F_m=F_{m-1}+F_{m-2}$ for $m\\ge2$ for the Fibonacci numbers.",
+      "id": "fibonacci-index",
+      "lean_fragment": "Nat.fib (2 * n - 1)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "|F_n(1324,1423)|=|F_n(1324,3124)|=F_{2n-2}.",
+      "id": "both-counts",
+      "lean_fragment": "(EggeFishburn105.avoiders n [[1, 3, 2, 4], [1, 4, 2, 3]]).ncard =\n      Nat.fib (2 * n - 1) ∧\n    (EggeFishburn105.avoiders n [[1, 3, 2, 4], [3, 1, 2, 4]]).ncard =\n      Nat.fib (2 * n - 1)",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-d2b15a19f6e6af8a4b3f171fff315f3253d95a4d",
+  "reading": {
+    "en": {
+      "contribution": "The exact Lean proposition counts both finite avoidance classes and retains the source's positive-length condition, Fishburn rule, and Fibonacci normalization.",
+      "credit": "Eric S. Egge proposed Conjecture 10.5 in arXiv:2208.01484v1. His propositions on classes avoiding 321 supply related enumerations. The later formal proof is credited to the fixed TrureTuring declaration FishburnTenFive.result.",
+      "motivation": "Egge asks which pairs of forbidden classical patterns yield simple enumerations within the Fishburn permutations. Conjecture 10.5 predicts the same odd-indexed Fibonacci count for two classes at every positive length.",
+      "statement": "Write a permutation of $\\{1,\\ldots,n\\}$ in one-line notation as $\\pi=\\pi_1\\cdots\\pi_n$. It is Fishburn if there are no indices $j,k$ with $1\\le j<j+1<k\\le n$, $\\pi_j=\\pi_k+1$ and $\\pi_{j+1}>\\pi_j$. A classical pattern occurs when some subsequence has the same relative order as that pattern. Let $F_n(\\sigma_1,\\ldots,\\sigma_r)$ be the set of Fishburn permutations of length $n$ avoiding each of the listed classical patterns. Write $F_0=F_1=1$ and $F_m=F_{m-1}+F_{m-2}$ for $m\\ge2$ for the Fibonacci numbers.\n\nProve or disprove that for every integer $n\\ge1$,\n$$\n|F_n(1324,1423)|=|F_n(1324,3124)|=F_{2n-2}.\n$$",
+      "title": "Egge’s Conjecture 10.5 on Fibonacci counts for Fishburn permutations avoiding pairs of patterns"
+    },
+    "zh": {
+      "contribution": "Lean 命题同时给出两个有限避免类的基数，保留原文的正整数长度、Fishburn 条件及斐波那契编号。",
+      "credit": "Eric S. Egge 在 arXiv:2208.01484v1 提出猜想 10.5，并在同篇论文枚举了采用模式 321 的相关类。后续形式化解答归于固定提交中的 TrureTuring 声明 FishburnTenFive.result。",
+      "motivation": "Egge 研究在 Fishburn 置换中禁用若干经典模式所得到的枚举。猜想 10.5 预言两类置换在每个正整数长度均由同一个斐波那契数计数。",
+      "statement": "将 $\\{1,\\ldots,n\\}$ 的置换写成一行 $\\pi=\\pi_1\\cdots\\pi_n$。若不存在满足 $1\\le j<j+1<k\\le n$、$\\pi_j=\\pi_k+1$ 且 $\\pi_{j+1}>\\pi_j$ 的下标 $j,k$，则称 $\\pi$ 为 Fishburn 置换。若某个子序列与给定经典模式的相对大小次序相同，则称该模式出现。记 $F_n(\\sigma_1,\\ldots,\\sigma_r)$ 为所有长度为 $n$、避免所列每一种经典模式的 Fishburn 置换组成的集合。斐波那契数采用 $F_0=F_1=1$ 和 $F_m=F_{m-1}+F_{m-2}$（$m\\ge2$）的编号。\n\n证明或否证对每个整数 $n\\ge1$ 都有\n$$\n|F_n(1324,1423)|=|F_n(1324,3124)|=F_{2n-2}.\n$$",
+      "title": "Egge 猜想 10.5：避免两种模式的 Fishburn 置换的斐波那契计数"
+    }
+  },
+  "repository": "lean4human/L4H-20261207-233922-C949-EggeFishburnFibonacciConjecture105",
+  "review_scope": {
+    "boundary_cases": "The quantifier starts at 1, where the two sets equal {[1]} and the count is Nat.fib 1. Classical occurrences require length at least 4. The Fishburn triple requires length at least 3. For every permitted n, no saturated subtraction changes the intended Fibonacci index.",
+    "correspondence": {
+      "conclusion": "The two conjunction members specify the exact cardinalities of the 1324/1423 and 1324/3124 classes. With Egge's F_0=F_1=1, the common value is Nat.fib (2*n−1).",
+      "correspondence": "The position bounds make each getD genuine. Every rank occurs so the added rank-membership test in Occurs follows from the mapped sublist. Set.ncard counts a finite subset of all n! lists permuting 1,…,n. The conjunction and the chained source equality are equivalent.",
+      "definitions": "A one-line list permutes 1 through n. The position and value adjacencies of the forbidden Fishburn triple are encoded exactly by IsFishburn. Occurs maps each of the ranks 1,2,3,4 to strictly increasing values and uses a sublist in order. Avoiders is the set satisfying the Fishburn rule and excluding all listed patterns.",
+      "hypotheses": "The sole length restriction is n≥1. The Fishburn and two avoidance requirements define class membership. The source's verification through 17 supplies context.",
+      "reviewer": "site-review-mqxxT2h4ve6rf15275WLdeh6XNe2XRWOqxKDgHncFmc",
+      "scope": "Conjecture 10.5 in its entirety. Propositions 7.12(vi) and 8.15(iv) concern classes using 321. The fixed manuscript's auxiliary assumptions line has the transcription '1,ldots,n'. The displayed statement and both active localized assumptions specify the correct range.",
+      "source_statement": "I checked Egge's arXiv:2208.01484v1, §10 p. 36, Conjecture 10.5. Its full assertion is “For all n ≥ 1,” followed by |F_n(1324,1423)| = |F_n(1324,3124)| = F_{2n−2}. The definitions are in §1 pp. 1–4. The submitted clause excerpts are verbatim anchors in the frozen repository manuscript."
+    },
+    "dependencies": "The frozen target imports Mathlib only and uses List.Perm, List.Sublist, Set.ncard and Nat.fib. The earlier paper enumerations and the later TrureTuring proof are source context and do not define the target.",
+    "domains": "Lengths are positive natural numbers. Elements are finite one-line permutations of {1,…,n}. Patterns are the three specified permutations of {1,2,3,4}. Each count is the finite cardinality of a set of such lists.",
+    "nonvacuity": "The ascending permutation is present in both sets for each positive n. It can have neither the Fishburn value reversal nor any of the specified classical patterns, each of which has an inversion.",
+    "preparer": "site-publication-d2b15a19f6e6af8a4b3f171fff315f3253d95a4d",
+    "reviewer": "site-review-mqxxT2h4ve6rf15275WLdeh6XNe2XRWOqxKDgHncFmc",
+    "source_sha256": "0310c0152b87a8b337b8daa43f7e123f72060a3411e3a4b5b1ec33087965df21",
+    "target_digest": "c9e399ea407249c2e92c747487212807336ca36be2b8401a3189d86afa1a2954"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Eric S. Egge"
+    ],
+    "locator": "Section 10, Conjecture 10.5, p. 36. Section 1, pp. 1, 3–4, defines Fishburn permutations, classical avoidance and the Fibonacci indexing.",
+    "path": "README.md",
+    "prior_credit": "Egge, Proposition 7.12(vi) and Proposition 8.15(iv), proves the related counts for F_n(321,1423) and F_n(321,3124). The pinned trureturing theorem FishburnTenFive.result proves both counts of Conjecture 10.5 for every n ≥ 1.",
+    "revision": "d2b15a19f6e6af8a4b3f171fff315f3253d95a4d",
+    "sha256": "0310c0152b87a8b337b8daa43f7e123f72060a3411e3a4b5b1ec33087965df21"
+  },
+  "source_digest": "0310c0152b87a8b337b8daa43f7e123f72060a3411e3a4b5b1ec33087965df21",
+  "sources": {
+    "README.md": {
+      "sha256": "0310c0152b87a8b337b8daa43f7e123f72060a3411e3a4b5b1ec33087965df21"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n/-- Egge's Fishburn condition on a one-line permutation with zero-based positions. -/\ndef EggeFishburn105.IsFishburn (p : List ℕ) : Prop :=\n  ∀ i j, i + 1 < j → j < p.length →\n    ¬ (p.getD i 0 = p.getD j 0 + 1 ∧ p.getD i 0 < p.getD (i + 1) 0)\n\n/-- A classical pattern on ranks 1 through its maximum occurs as a subsequence\n    after replacing its ranks by strictly increasing values. -/\ndef EggeFishburn105.Occurs (pattern p : List ℕ) : Prop :=\n  let k := pattern.foldr max 0\n  ∃ value : ℕ → ℕ,\n    (∀ r, 1 ≤ r → r < k → value r < value (r + 1)) ∧\n    (∀ r, 1 ≤ r → r ≤ k → value r ∈ p) ∧\n    (pattern.map value).Sublist p\n\n/-- The Fishburn permutations of 1 through n avoiding every listed pattern. -/\ndef EggeFishburn105.avoiders (n : ℕ) (patterns : List (List ℕ)) : Set (List ℕ) :=\n  {p | p.Perm (List.range' 1 n) ∧ EggeFishburn105.IsFishburn p ∧\n    ∀ σ ∈ patterns, ¬ EggeFishburn105.Occurs σ p}\n\n/-- Egge, arXiv:2208.01484v1, Conjecture 10.5. Egge's F₀ = F₁ = 1\n    shifts F_(2n−2) to Nat.fib (2 * n - 1) for n ≥ 1. -/\ndef wishpool_target_prop : Prop :=\n  ∀ n : ℕ, 1 ≤ n →\n    (EggeFishburn105.avoiders n [[1, 3, 2, 4], [1, 4, 2, 3]]).ncard =\n      Nat.fib (2 * n - 1) ∧\n    (EggeFishburn105.avoiders n [[1, 3, 2, 4], [3, 1, 2, 4]]).ncard =\n      Nat.fib (2 * n - 1)\n",
+    "state": "preparing",
+    "target_digest": "c9e399ea407249c2e92c747487212807336ca36be2b8401a3189d86afa1a2954"
+  },
+  "target_id": "proposition"
+}

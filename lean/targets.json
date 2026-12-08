@@ -24,6 +24,30 @@
           "value": "该结论给出两类 Fishburn 置换在每个正整数长度的基数，并确立具有不同禁用模式对的两类置换等势。"
         }
       },
+      "review": {
+        "boundary_cases": "The quantifier starts at 1, where the two sets equal {[1]} and the count is Nat.fib 1. Classical occurrences require length at least 4. The Fishburn triple requires length at least 3. For every permitted n, no saturated subtraction changes the intended Fibonacci index.",
+        "correspondence": {
+          "conclusion": "The two conjunction members specify the exact cardinalities of the 1324/1423 and 1324/3124 classes. With Egge's F_0=F_1=1, the common value is Nat.fib (2*n−1).",
+          "correspondence": "The position bounds make each getD genuine. Every rank occurs so the added rank-membership test in Occurs follows from the mapped sublist. Set.ncard counts a finite subset of all n! lists permuting 1,…,n. The conjunction and the chained source equality are equivalent.",
+          "definitions": "A one-line list permutes 1 through n. The position and value adjacencies of the forbidden Fishburn triple are encoded exactly by IsFishburn. Occurs maps each of the ranks 1,2,3,4 to strictly increasing values and uses a sublist in order. Avoiders is the set satisfying the Fishburn rule and excluding all listed patterns.",
+          "hypotheses": "The sole length restriction is n≥1. The Fishburn and two avoidance requirements define class membership. The source's verification through 17 supplies context.",
+          "reviewer": "site-review-mqxxT2h4ve6rf15275WLdeh6XNe2XRWOqxKDgHncFmc",
+          "scope": "Conjecture 10.5 in its entirety. Propositions 7.12(vi) and 8.15(iv) concern classes using 321. The fixed manuscript's auxiliary assumptions line has the transcription '1,ldots,n'. The displayed statement and both active localized assumptions specify the correct range.",
+          "source_statement": "I checked Egge's arXiv:2208.01484v1, §10 p. 36, Conjecture 10.5. Its full assertion is “For all n ≥ 1,” followed by |F_n(1324,1423)| = |F_n(1324,3124)| = F_{2n−2}. The definitions are in §1 pp. 1–4. The submitted clause excerpts are verbatim anchors in the frozen repository manuscript."
+        },
+        "dependencies": "The frozen target imports Mathlib only and uses List.Perm, List.Sublist, Set.ncard and Nat.fib. The earlier paper enumerations and the later TrureTuring proof are source context and do not define the target.",
+        "domains": "Lengths are positive natural numbers. Elements are finite one-line permutations of {1,…,n}. Patterns are the three specified permutations of {1,2,3,4}. Each count is the finite cardinality of a set of such lists.",
+        "evidence": {
+          "audit_sha256": "31c74ab3a372c5eb5087ff01a0116bf161644eb2988ea706d04aef28b22dde8c",
+          "owner_pull_request": 1,
+          "proposal_sha256": "0042d1cc8fb7daef80fff2560fca84a40237d025ddbfc7163e0e52242099aaa9"
+        },
+        "nonvacuity": "The ascending permutation is present in both sets for each positive n. It can have neither the Fishburn value reversal nor any of the specified classical patterns, each of which has an inversion.",
+        "preparer": "site-publication-d2b15a19f6e6af8a4b3f171fff315f3253d95a4d",
+        "reviewer": "site-review-mqxxT2h4ve6rf15275WLdeh6XNe2XRWOqxKDgHncFmc",
+        "source_sha256": "0310c0152b87a8b337b8daa43f7e123f72060a3411e3a4b5b1ec33087965df21",
+        "target_digest": "c9e399ea407249c2e92c747487212807336ca36be2b8401a3189d86afa1a2954"
+      },
       "source": {
         "authors": [
           "Eric S. Egge"
@@ -34,7 +58,7 @@
         "revision": "d2b15a19f6e6af8a4b3f171fff315f3253d95a4d",
         "sha256": "0310c0152b87a8b337b8daa43f7e123f72060a3411e3a4b5b1ec33087965df21"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "c9e399ea407249c2e92c747487212807336ca36be2b8401a3189d86afa1a2954"
     }
   }

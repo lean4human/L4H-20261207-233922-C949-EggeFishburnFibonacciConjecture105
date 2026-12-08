@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The length is exactly n. At n=1 this part of the membership test forces the list [1].",
+      "clause": "permutation-domain",
+      "conclusion": "Each p represents exactly one permutation of {1,…,n}, with no quotient by any symmetry.",
+      "definitions": "List.range' 1 n is the list beginning at 1 and containing exactly n consecutive naturals. List.Perm preserves multiplicities.",
+      "dependencies": "Mathlib List.range' and List.Perm.",
+      "hypotheses": "No other alphabet, repetitions, or orientation convention is imposed.",
+      "nonvacuity": "The identity list exists for each n and meets the permutation condition.",
+      "quantifiers": "For each length n, membership ranges over one-line lists p.",
+      "scope_and_credit": "Egge, arXiv:2208.01484v1, §1 p. 2, writes “successively inserting 1, 2, …, n into active sites” for a permutation of length n.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Lengths 1 and 2 have no eligible triple. Length 3 can already contain such a triple, so the Fishburn condition remains active there.",
+      "clause": "fishburn-avoidance",
+      "conclusion": "The exact forbidden bivincular triple is excluded. The adjacent first two positions and the difference of one in value are both mandatory.",
+      "definitions": "The consecutive first positions are i and i+1. The last position j is strictly later. The first value is one more than the last and is strictly smaller than the second.",
+      "dependencies": "Mathlib list indexing and ordinary natural-number order.",
+      "hypotheses": "The two index bounds put i, i+1, and j inside the list, so every getD reads a genuine entry.",
+      "nonvacuity": "Every ascending list satisfies the Fishburn condition because an earlier entry is never one larger than a later entry.",
+      "quantifiers": "All natural zero-based positions i and j are tested. Paper positions j and k become i+1 and j+1, respectively.",
+      "scope_and_credit": "Egge §1 p. 1 defines this using the forbidden subsequence π_j, π_{j+1}, π_k and identifies it with (231, {1}, {1}).",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "No pattern of length four can occur in a shorter list. At length four an occurrence must select all four positions.",
+      "clause": "classical-containment",
+      "conclusion": "Mapping ranks to increasing values maintains exactly the relative order of the pattern. Conversely, sorting the four entries of any occurrence supplies a witnessing rank map.",
+      "definitions": "Each instantiated pattern uses each rank 1 through 4 exactly once and has k=4. Strict adjacent-rank inequalities make the rank map strictly increasing on the whole rank interval.",
+      "dependencies": "Mathlib List.foldr, List.map, and List.Sublist.",
+      "hypotheses": "The rank membership test follows from Sublist at these patterns because every rank occurs. There is no restriction on positions other than subsequence order.",
+      "nonvacuity": "A pattern occurs in its own list via the identity rank map.",
+      "quantifiers": "Containment is existential over a rank-to-value map. Its increasing and membership tests are scoped to the ranks of the pattern.",
+      "scope_and_credit": "Egge §1 p. 3 says that “α has a subsequence with the same length and relative order as β.” This review uses only the three actual normalized permutation patterns of Conjecture 10.5.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Lengths below four automatically avoid the two classical patterns in each class. Permutation and Fishburn membership still apply.",
+      "clause": "class-avoidance",
+      "conclusion": "The set is Egge's F_n for the specified list. Each list has a single membership status.",
+      "definitions": "The three membership tests implement the one-line permutation domain, the Fishburn rule, and classical avoidance.",
+      "dependencies": "Mathlib Set and the two local predicates. The set is a subset of the finite set of List.permutations of List.range' 1 n, so Set.ncard counts its elements.",
+      "hypotheses": "Avoidance is the negation of occurrence separately for both entries of the pair.",
+      "nonvacuity": "The ascending identity permutation satisfies the Fishburn rule and avoids all three specified classical patterns because each pattern contains an inversion.",
+      "quantifiers": "Each class is the set of all lists p that avoid every pattern σ in that class's specified pair.",
+      "scope_and_credit": "Egge §1 p. 3 defines avoidance by noncontainment and F_n as the Fishburn permutations that “avoid each of” the specified patterns.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The empty permutation length n=0 is outside the statement. Length n=1 is included.",
+      "clause": "positive-length",
+      "conclusion": "Every positive length is included in both equalities.",
+      "definitions": "The length parameter is the same n in the two sets and the Fibonacci index.",
+      "dependencies": "The ordinary natural-number order in Lean expresses the inclusive lower bound at 1.",
+      "hypotheses": "The paper states only n ≥ 1. The verification through n ≤ 17 is contextual evidence.",
+      "nonvacuity": "The hypothesis holds at 1 and all successors, with an ascending member of both classes at each size.",
+      "quantifiers": "Universal quantification is over all natural n subject to 1 ≤ n. This is equivalent to the paper's quantification over positive integer lengths.",
+      "scope_and_credit": "Egge §10 p. 36 opens Conjecture 10.5 with “For all n ≥ 1,”. The paragraph immediately before Conjecture 10.4 reports checks through 17 for the following conjectures.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=1 the two classes both consist of [1] and the right hand side is Nat.fib 1 = F_0 = 1.",
+      "clause": "fibonacci-index",
+      "conclusion": "Nat.fib (2*n−1) is the exact source value F_{2n−2}.",
+      "definitions": "Nat.fib has values 0,1 at indices 0,1. The paper's F_0 and F_1 agree with Nat.fib at 1 and 2. The same recurrence yields F_m = Nat.fib (m+1) by induction.",
+      "dependencies": "Mathlib Nat.fib and its ordinary two-term recursion.",
+      "hypotheses": "From n≥1, 2n≥2 and (2n−2)+1 = 2n−1 in ℕ.",
+      "nonvacuity": "The base equality is attained by the singleton permutation and the positive-length recurrence indices are defined.",
+      "quantifiers": "Egge defines F_m for m≥0. The index here is m=2n−2 for each n≥1.",
+      "scope_and_credit": "Egge §1 p. 4 defines Fibonacci numbers with F₀ = F₁ = 1. The same indexing is recalled before Proposition 7.12.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The formula is exact at n=1. At n<4 the four-letter filters are vacuous while the Fishburn rule still applies.",
+      "clause": "both-counts",
+      "conclusion": "The conjunction A=F and B=F is equivalent to the source chain A=B=F by equality transitivity.",
+      "definitions": "The literal lists encode 1324 with 1423 and 1324 with 3124, respectively. Set.ncard is the finite cardinality of the corresponding class.",
+      "dependencies": "Mathlib Set.ncard and Nat.fib plus the local definitions. The target imports Mathlib only.",
+      "hypotheses": "The same Fishburn condition and classical avoidance govern both sets. No auxiliary asymptotic, bijectivity, or finite-testing hypothesis appears.",
+      "nonvacuity": "Both finite classes contain the ascending permutation for each n and the common sequence is positive.",
+      "quantifiers": "Both conjuncts hold for the same arbitrary n≥1.",
+      "scope_and_credit": "Egge §10 p. 36 gives these two equalities in Conjecture 10.5. Propositions 7.12(vi) and 8.15(iv) count classes involving 321 and are background. The fixed TrureTuring theorem is separately credited.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "0042d1cc8fb7daef80fff2560fca84a40237d025ddbfc7163e0e52242099aaa9",
+  "repository": "lean4human/L4H-20261207-233922-C949-EggeFishburnFibonacciConjecture105",
+  "reviewer_operation": "site-review-mqxxT2h4ve6rf15275WLdeh6XNe2XRWOqxKDgHncFmc",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I read Egge's fixed arXiv:2208.01484v1 §10 p. 36. The complete Conjecture 10.5 reads “For all n ≥ 1,” with the single displayed chain |F_n(1324,1423)| = |F_n(1324,3124)| = F_{2n−2}. §1 describes the Fishburn rule as “with no subsequence π_j, π_{j+1}, π_k for which j + 1 < k, π_j = π_k + 1, and π_{j+1} > π_j,” defines classical containment by a subsequence of “the same length and relative order,” and sets F₀ = F₁ = 1. These rules, both pattern pairs, both cardinalities, the shifted Fibonacci value and the full length range each have anchors in the frozen README and Target.lean. The adjacent conjectures address other assertions. The finite check through 17 is evidence reported before the conjectures, and 321 appears in the separate earlier enumerations.",
+  "source_digest": "0310c0152b87a8b337b8daa43f7e123f72060a3411e3a4b5b1ec33087965df21",
+  "target_id": "proposition"
+}
